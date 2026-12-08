@@ -19,6 +19,9 @@ if (( $+commands[go] )); then
   export PATH="$PATH:$(go env GOPATH)/bin"
 fi
 
+# rust: cargo-installed tools
+[[ ! -d "$HOME/.cargo/bin" ]] || export PATH="$HOME/.cargo/bin:$PATH"
+
 # terraform completion
 if (( $+commands[terraform] )); then
   autoload -U +X bashcompinit && bashcompinit
