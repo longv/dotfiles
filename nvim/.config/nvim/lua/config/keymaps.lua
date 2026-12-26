@@ -19,7 +19,10 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
 vim.keymap.set("n", "<leader>s=", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Substitute Word in File" })
 
-vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns toggle_current_line_blame<cr>", { desc = "Toggle Git Line Blame" })
+vim.keymap.set("n", "<leader>gb", function()
+  require("telescope.builtin").git_branches({ cwd = LazyVim.root.git() })
+end, { desc = "Git: Switch Branch" })
+vim.keymap.set("n", "<leader>gw", "<cmd>Gitsigns toggle_current_line_blame<cr>", { desc = "Toggle Git Line Blame" })
 
 -- smart-splits: seamless nvim split <-> tmux pane navigation/resizing
 vim.keymap.set("n", "<C-h>", function() require("smart-splits").move_cursor_left() end, { desc = "Go to Left Window/Pane" })
