@@ -2,11 +2,11 @@ return {
   "mbbill/undotree",
   keys = {
     {
-      "<leader>u",
+      "<leader>uu",
       function()
         vim.cmd.UndotreeToggle()
       end,
-      desc = "Find Plugin File",
+      desc = "Toggle Undo Tree",
     },
   },
 }

@@ -17,7 +17,9 @@ vim.keymap.set("n", "K", ":m .-2<CR>==")
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("n", "<leader>s=", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Substitute Word in File" })
+
+vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns toggle_current_line_blame<cr>", { desc = "Toggle Git Line Blame" })
 
 -- smart-splits: seamless nvim split <-> tmux pane navigation/resizing
 vim.keymap.set("n", "<C-h>", function() require("smart-splits").move_cursor_left() end, { desc = "Go to Left Window/Pane" })
